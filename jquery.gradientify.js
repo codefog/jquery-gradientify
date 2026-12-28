@@ -79,9 +79,18 @@
             this.calculateSteps();
 
             // Launch the timer
-            setInterval(function() {
+            this.backgroundImage = this.element.style.backgroundImage;
+            this.timer = setInterval(function() {
                 this.updateGradient.apply(this);
             }.bind(this), Math.round(1000 / this.settings.fps));
+        },
+
+        destroy: function () {
+            if (this.timer !== undefined) {
+                clearInterval(this.timer);
+                this.element.style.backgroundImage = this.backgroundImage;
+            }
+            $.removeData(this.element, 'plugin_' + pluginName);
         },
 
         /**
@@ -177,7 +186,12 @@
     // preventing against multiple instantiations
     $.fn[pluginName] = function (options) {
         return this.each(function () {
-            if (!$.data(this, 'plugin_' + pluginName)) {
+            var instance = $.data(this, 'plugin_' + pluginName);
+            if (options === 'destroy') {
+                if (instance) {
+                    instance.destroy();
+                }
+            } else if (!instance) {
                 $.data(this, 'plugin_' + pluginName, new Plugin(this, options));
             }
         });

@@ -24,6 +24,12 @@ $('body').gradientify({
 });
 ```
 
+To stop the animation and restore the original inline background image:
+
+```js
+$('body').gradientify('destroy');
+```
+
 ### Parameters:
 
 Name | Description | Required? | Default 
